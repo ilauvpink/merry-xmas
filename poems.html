@@ -1,0 +1,801 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>7:1 — A Collection of Poems</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #e5e8e8;
+            color: #394e60;
+        }
+
+        /* NAVBAR */
+
+        .poetry-nav {
+            width: 100%;
+            padding: 18px 25px;
+            background: #263b4e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .poetry-nav a {
+            color: #dce5eb;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .poetry-nav a:hover {
+            color: white;
+        }
+
+        /* BOOK */
+
+        .book-container {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .book-page {
+            display: none;
+            position: relative;
+            max-width: 680px;
+            min-height: 700px;
+            margin: auto;
+            padding: 65px 70px 90px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f7f5ee 0%,
+                    #efeee5 50%,
+                    #f4f2e9 100%
+                );
+
+            border: 1px solid #d0cfc5;
+
+            box-shadow:
+                0 12px 35px rgba(30, 45, 55, 0.13),
+                inset 0 0 35px rgba(90, 80, 60, 0.04);
+        }
+
+        .book-page.active {
+            display: block;
+            animation: pageOpen 0.4s ease;
+        }
+
+        @keyframes pageOpen {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .book-small {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #81909b;
+            text-align: center;
+        }
+
+        .book-divider {
+            width: 45px;
+            height: 1px;
+            background: #9aa5ad;
+            margin: 30px auto;
+        }
+
+        .page-footer {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #9ca5a8;
+        }
+
+        /* OPENING PAGE */
+
+        .book-cover {
+            min-height: 700px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .book-cover.active {
+            display: flex;
+        }
+
+        .book-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 90px;
+            font-weight: normal;
+            color: #293e50;
+            margin: 30px 0 10px;
+        }
+
+        .book-subtitle {
+            font-family: 'DM Serif Display', serif;
+            font-size: 17px;
+            font-style: italic;
+            color: #6c7d8b;
+        }
+
+        .book-dedication {
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+            font-size: 15px;
+            line-height: 2;
+            color: #6c7d8b;
+        }
+
+        .open-book-button {
+            background: transparent;
+            border: 1px solid #94a2ac;
+            padding: 14px 30px;
+            margin-top: 15px;
+            color: #40566a;
+            font-size: 10px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .open-book-button:hover {
+            background: #35495a;
+            color: #f4f2eb;
+        }
+
+        /* TABLE OF CONTENTS */
+
+        .contents-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 34px;
+            font-weight: normal;
+            text-align: center;
+            color: #293e50;
+            margin: 25px 0 35px;
+        }
+
+        .contents-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contents-list li {
+            border-bottom: 1px solid #d7d6cd;
+        }
+
+        .contents-list button {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+            padding: 20px 5px;
+            background: none;
+            border: none;
+            text-align: left;
+            color: #40566a;
+            cursor: pointer;
+        }
+
+        .contents-number {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #8796a0;
+            min-width: 25px;
+        }
+
+        .contents-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .contents-list button:hover .contents-name {
+            color: #8194a4;
+            font-style: italic;
+            transform: translateX(5px);
+        }
+
+        /* INDIVIDUAL POEM PAGES */
+
+        .poem-page {
+            text-align: center;
+        }
+
+        .poem-page-number {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #8796a0;
+        }
+
+        .poem-page-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 38px;
+            font-weight: normal;
+            line-height: 1.3;
+            color: #293e50;
+            margin: 25px 0;
+        }
+
+        .poem-rule {
+            width: 35px;
+            height: 1px;
+            background: #9ba5aa;
+            margin: 30px auto 40px;
+        }
+
+        .poem-body {
+            font-family: 'DM Serif Display', serif;
+            font-size: 17px;
+            line-height: 2;
+            text-align: justify;
+            color: #465b6c;
+        }
+
+        .poem-body p {
+            margin: 0 0 25px;
+            text-indent: 30px;
+        }
+
+        .poem-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .poem-signature {
+            margin-top: 50px;
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+            font-size: 14px;
+            color: #8795a0;
+            text-align: center;
+        }
+
+        /* NAVIGATION BUTTONS */
+
+        .page-navigation {
+            max-width: 680px;
+            margin: 25px auto;
+            display: none;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .page-navigation button {
+            background: transparent;
+            border: 1px solid #9aa7b0;
+            color: #40566a;
+            padding: 13px 20px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .page-navigation button:hover {
+            background: #35495a;
+            color: #f4f2eb;
+        }
+
+        @media (max-width: 600px) {
+
+            .poetry-nav {
+                gap: 15px;
+                padding: 16px 12px;
+            }
+
+            .poetry-nav a {
+                font-size: 9px;
+            }
+
+            .book-container {
+                margin: 25px auto;
+                padding: 12px;
+            }
+
+            .book-page {
+                min-height: 650px;
+                padding: 45px 28px 80px;
+            }
+
+            .book-cover {
+                min-height: 650px;
+            }
+
+            .book-title {
+                font-size: 70px;
+            }
+
+            .book-subtitle {
+                font-size: 15px;
+            }
+
+            .contents-title {
+                font-size: 29px;
+            }
+
+            .contents-name {
+                font-size: 17px;
+            }
+
+            .poem-page-title {
+                font-size: 30px;
+            }
+
+            .poem-body {
+                font-size: 15px;
+                line-height: 2;
+            }
+
+            .page-navigation button {
+                padding: 11px 13px;
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="poetry-nav">
+        <a href="index.html">HOME</a>
+        <a href="songs.html">SONGS</a>
+        <a href="associations.html">ASSOCIATIONS</a>
+        <a href="poems.html">POEMS</a>
+        <a href="readwhen.html">READ WHEN</a>
+        <a href="letter.html">THE LETTER</a>
+    </nav>
+
+    <!-- BOOK -->
+
+    <main class="book-container">
+
+        <!-- COVER -->
+
+        <section class="book-page book-cover active" id="cover">
+
+            <div class="book-small">A collection of things I feel</div>
+
+            <h1 class="book-title">7:1</h1>
+
+            <div class="book-subtitle">
+                Seven Pieces, One Dedication
+            </div>
+
+            <div class="book-divider"></div>
+
+            <p class="book-dedication">
+                a little collection of words<br>
+                written for someone extraordinary.
+            </p>
+
+            <div class="book-divider"></div>
+
+            <button class="open-book-button" onclick="showPage('contents')">
+                OPEN THE BOOK
+            </button>
+
+            <div class="page-footer">A DEDICATION</div>
+
+        </section>
+
+        <!-- CONTENTS -->
+
+        <section class="book-page" id="contents">
+
+            <div class="book-small">Table of Contents</div>
+
+            <h2 class="contents-title">The Seven Pieces</h2>
+
+            <div class="book-divider"></div>
+
+            <ul class="contents-list">
+
+                <li>
+                    <button onclick="showPage('poem0')">
+                        <span class="contents-number">01</span>
+                        <span class="contents-name">Gentle Things</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button onclick="showPage('poem1')">
+                        <span class="contents-number">02</span>
+                        <span class="contents-name">Everything Unsaid</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button onclick="showPage('poem2')">
+                        <span class="contents-number">03</span>
+                        <span class="contents-name">No Other Universe</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button onclick="showPage('poem3')">
+                        <span class="contents-number">04</span>
+                        <span class="contents-name">Even in Ordinary Days</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button onclick="showPage('poem4')">
+                        <span class="contents-number">05</span>
+                        <span class="contents-name">Somewhere Between Stars</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button onclick="showPage('poem5')">
+                        <span class="contents-number">06</span>
+                        <span class="contents-name">In the Quiet</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button onclick="showPage('poem6')">
+                        <span class="contents-number">07</span>
+                        <span class="contents-name">Such Is the Art of Loving You</span>
+                    </button>
+                </li>
+
+            </ul>
+
+            <div class="page-footer">7:1</div>
+
+        </section>
+
+        <!-- POEM 1 -->
+
+        <section class="book-page poem-page" id="poem0">
+
+            <div class="poem-page-number">01 — G</div>
+
+            <h1 class="poem-page-title">Gentle Things</h1>
+
+            <div class="poem-rule"></div>
+
+            <div class="poem-body">
+
+                <p>
+                    There are gentle things in this world that never announce themselves as such. The warmth of morning light, the quiet after a long day, the comfort of being somewhere you do not have to pretend. And then there is you.
+                </p>
+
+                <p>
+                    You are not gentle simply because you know how to be kind, but because there is something in you that makes kindness feel genuine. Something that listens, something that understands, something that stays soft even when the world asks it not to.
+                </p>
+
+                <p>
+                    I think people are often remembered for the grand things they do, for the promises they make and the moments they make unforgettable. But I will always remember you in the gentlest of ways. In the sound of your voice when you're happy. In the patience you give me when I have too much to say. In the way your existence alone has taught me that love does not always have to hurt to be something worth feeling.
+                </p>
+
+                <p>
+                    And if I could give you anything, I would give you a world that is as gentle to you as you have been to me.
+                </p>
+
+            </div>
+
+            <div class="poem-signature">for you, always.</div>
+
+            <div class="page-footer">01</div>
+
+        </section>
+
+        <!-- POEM 2 -->
+
+        <section class="book-page poem-page" id="poem1">
+
+            <div class="poem-page-number">02 — E</div>
+
+            <h1 class="poem-page-title">Everything Unsaid</h1>
+
+            <div class="poem-rule"></div>
+
+            <div class="poem-body">
+
+                <p>
+                    If I could gather every feeling that has ever lived inside me and place them gently in your hands, perhaps you would finally understand why I find myself at a loss for words. There are things I want to tell you that never quite make it past my lips. Things too small to explain, too enormous to dismiss, too precious to be reduced to a simple declaration of love.
+                </p>
+
+                <p>
+                    I want to tell you that I notice the little things. The way your mind wanders, the way you speak about what matters, the things you love without hesitation, the things you hide behind a laugh. I want to tell you that I admire the person you are when no one is looking; when you are tired, when you are unsure, when you are simply being yourself.
+                </p>
+
+                <p>
+                    And perhaps the words I cannot find are not really missing at all. Perhaps they are scattered through every little thing I do, every thought that returns to you, every quiet moment in which I realize once again how much of my heart has learned to speak your name.
+                </p>
+
+            </div>
+
+            <div class="poem-signature">for you, always.</div>
+
+            <div class="page-footer">02</div>
+
+        </section>
+
+        <!-- POEM 3 -->
+
+        <section class="book-page poem-page" id="poem2">
+
+            <div class="poem-page-number">03 — N</div>
+
+            <h1 class="poem-page-title">No Other Universe</h1>
+
+            <div class="poem-rule"></div>
+
+            <div class="poem-body">
+
+                <p>
+                    There is something rather extraordinary about the thought of finding someone in a world so impossibly vast. To think that, among all the people we could have met, all the lives we could have lived, and all the versions of ourselves that could have existed, somehow, our paths crossed. Out of countless possibilities, I get to love you in this one.
+                </p>
+
+                <p>
+                    I often wonder about all the lives that could have been mine had a few things gone differently. The places I might have found myself in, the people I might have known, the stories I might have become part of. There is an entire world of things I will never get to experience, and yet, I find myself strangely content with the possibility of discovering this one with you. There are a million other possibilities in this world, but the possibility of you outweighs the actuality of anyone else. Not because I believe there is nothing else worth finding, but because there is something about you that makes me want to see what lies beyond what I already know.
+                </p>
+
+                <p>
+                    Perhaps that is what makes loving someone so extraordinary. It is not knowing every chapter of their story, nor having every page of your own written out, but finding someone whose unwritten chapters you wish to witness. And if there were a thousand other universes, each holding a different version of everything that could have been, I think some part of me would still wonder about you. About the conversations we might have, the memories we might make, and all the little things I have yet to discover. Of all the lives I could have lived, I am grateful to be living this one, in a world where you exist, and where I get to know you.
+                </p>
+
+                <p>
+                    And if I were asked to choose from every world that could exist, I would still look for you in the one where I am yours.
+                </p>
+
+            </div>
+
+            <div class="poem-signature">for you, always.</div>
+
+            <div class="page-footer">03</div>
+
+        </section>
+
+        <!-- POEM 4 -->
+
+        <section class="book-page poem-page" id="poem3">
+
+            <div class="poem-page-number">04 — E</div>
+
+            <h1 class="poem-page-title">Even in Ordinary Days</h1>
+
+            <div class="poem-rule"></div>
+
+            <div class="poem-body">
+
+                <p>
+                    I do not think love was ever meant to live only in extraordinary moments. Not only in grand declarations, not only in the days we celebrate, not only in the beautiful things we save for special occasions. I think love lives in the ordinary days, too.
+                </p>
+
+                <p>
+                    In the conversations that have nowhere particular to go. In the stories we have told before but somehow still enjoy hearing. In the silence that settles between us without becoming uncomfortable. In asking how your day went and wanting to know the answer. In remembering what you like, what makes you laugh, what makes you feel understood.
+                </p>
+
+                <p>
+                    I want to love you in the moments that nobody photographs, in the hours that nobody remembers, in the days that seem so unremarkable until we look back and realize they were ours.
+                </p>
+
+                <p>
+                    Because I do not only love the beautiful moments with you. I love the life we find between them.
+                </p>
+
+            </div>
+
+            <div class="poem-signature">for you, always.</div>
+
+            <div class="page-footer">04</div>
+
+        </section>
+
+        <!-- POEM 5 -->
+
+        <section class="book-page poem-page" id="poem4">
+
+            <div class="poem-page-number">05 — S</div>
+
+            <h1 class="poem-page-title">Somewhere Between Stars</h1>
+
+            <div class="poem-rule"></div>
+
+            <div class="poem-body">
+
+                <p>
+                    There are miles between us, and sometimes I think about how strange it is to love someone whose hand I cannot always hold. How the same sky stretches above us, how the same stars shine without knowing where we are, how the distance remains even when my thoughts have already found their way to you.
+                </p>
+
+                <p>
+                    But I have never believed that closeness is measured only by the space between two people. You are here in the stories I want to tell, in the things I see and immediately think of sharing, in the moments I wish you could have witnessed beside me.
+                </p>
+
+                <p>
+                    And though the world may place its miles between us, there is still a place where I get to meet you every day. In every conversation, every little promise, every moment we choose to make time for each other.
+                </p>
+
+                <p>
+                    Perhaps love is not the absence of distance at all. Perhaps it is the quiet certainty that even with all this space between our worlds, we still know where to find each other.
+                </p>
+
+            </div>
+
+            <div class="poem-signature">for you, always.</div>
+
+            <div class="page-footer">05</div>
+
+        </section>
+
+        <!-- POEM 6 -->
+
+        <section class="book-page poem-page" id="poem5">
+
+            <div class="poem-page-number">06 — I</div>
+
+            <h1 class="poem-page-title">In the Quiet</h1>
+
+            <div class="poem-rule"></div>
+
+            <div class="poem-body">
+
+                <p>
+                    There is a kind of peace I never knew I was looking for until I found it in you. Not the kind that asks for a world without noise, or a life without worries, or a heart that never feels afraid. But the kind that lets me breathe even when my thoughts are restless. The kind that reminds me I can be imperfect and still be worth loving.
+                </p>
+
+                <p>
+                    I do not have to be the most interesting person in the room, the strongest person in the world, or someone who always knows what to say and how to say it. I can simply be me. And somehow, in the quiet of knowing you, that feels like enough.
+                </p>
+
+                <p>
+                    I hope you find that peace, too. I hope you know you are allowed to be tired without being weak, to be uncertain without being lost, to be human without apologizing for every little thing.
+                </p>
+
+                <p>
+                    I hope loving you becomes another place where you can rest and remember that you are already someone worth caring for.
+                </p>
+
+            </div>
+
+            <div class="poem-signature">for you, always.</div>
+
+            <div class="page-footer">06</div>
+
+        </section>
+
+        <!-- POEM 7 -->
+
+        <section class="book-page poem-page" id="poem6">
+
+            <div class="poem-page-number">07 — S</div>
+
+            <h1 class="poem-page-title">Such Is the Art of Loving You</h1>
+
+            <div class="poem-rule"></div>
+
+            <div class="poem-body">
+
+                <p>
+                    Perhaps the art of loving someone is not knowing everything there is to know about them. Perhaps it is learning, day after day, how to understand a heart that is still becoming itself. It is listening even when the words are difficult. It is choosing honesty when silence would be easier. It is learning how to apologize, how to forgive, how to grow without asking the other person to become someone else.
+                </p>
+
+                <p>
+                    It is knowing that love is not a perfect arrangement of two flawless people, but something living between two imperfect hearts. And I want to learn that art with you. Not because I expect us to always know what to do, not because I believe we will never make mistakes, but because I find something beautiful in the thought of us continuing to learn.
+                </p>
+
+                <p>
+                    To understand you a little better. To love you a little wiser. To make room for the things we have yet to discover about ourselves and each other.
+                </p>
+
+                <p>
+                    If loving you is an art, then let me keep learning. Let me keep finding new ways to appreciate you, new reasons to admire you, new little things that make me fall in love with the person you are.
+                </p>
+
+                <p>
+                    And let this be one of the things I never stop practicing; loving you, not perfectly, but genuinely, with everything I am and everything I am still becoming.
+                </p>
+
+            </div>
+
+            <div class="poem-signature">for you, always.</div>
+
+            <div class="page-footer">07</div>
+
+        </section>
+
+        <!-- NAVIGATION -->
+
+        <div class="page-navigation" id="pageNavigation">
+
+            <button onclick="showPage('contents')">
+                ← BACK TO 7:1
+            </button>
+
+            <button onclick="nextPoem()">
+                NEXT PAGE →
+            </button>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        const poemPages = [
+            "poem0",
+            "poem1",
+            "poem2",
+            "poem3",
+            "poem4",
+            "poem5",
+            "poem6"
+        ];
+
+        function showPage(pageId) {
+
+            document.querySelectorAll(".book-page").forEach(page => {
+                page.classList.remove("active");
+            });
+
+            document.getElementById(pageId).classList.add("active");
+
+            const navigation = document.getElementById("pageNavigation");
+
+            if (pageId === "cover" || pageId === "contents") {
+                navigation.style.display = "none";
+            } else {
+                navigation.style.display = "flex";
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        function nextPoem() {
+
+            const currentPage = document.querySelector(".poem-page.active");
+
+            if (!currentPage) return;
+
+            const currentIndex = poemPages.indexOf(currentPage.id);
+
+            if (currentIndex < poemPages.length - 1) {
+                showPage(poemPages[currentIndex + 1]);
+            } else {
+                showPage("contents");
+            }
+        }
+
+    </script>
+
+</body>
+</html>

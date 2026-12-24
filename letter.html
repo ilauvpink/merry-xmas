@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Christmas Gift</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #193b2d;
+    --green-light: #315744;
+    --red: #873c42;
+    --cream: #f8f0df;
+    --gold: #c5a46b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #345642, #152d22 75%);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "✦  ·  ❄  ·  ✧  ·  ❄  ·  ✦  ·  ❄  ·  ✧";
+    position: fixed;
+    top: 18px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #d7bd85;
+    opacity: .45;
+    font-size: 16px;
+    letter-spacing: 8px;
+    pointer-events: none;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 14px;
+    font-family: 'Nunito', sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #d5c19b;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: normal;
+    font-size: clamp(32px, 8vw, 48px);
+    color: #fff1d5;
+    margin-bottom: 10px;
+}
+
+.intro {
+    font-size: 20px;
+    font-style: italic;
+    color: #d8d0bd;
+    margin-bottom: 45px;
+}
+
+.envelope-scene {
+    width: min(340px, 90vw);
+    height: 255px;
+    position: relative;
+    perspective: 1000px;
+    margin: 0 auto 25px;
+}
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: var(--red);
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 0 18px 40px #0005;
+    transition: transform .4s;
+}
+
+.envelope:hover {
+    transform: translateY(-4px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #6c3038;
+    border-radius: 3px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #873c42;
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+    z-index: 4;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #a34d52;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 5;
+}
+
+.seal {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    transform: translate(-50%, -50%);
+    width: 53px;
+    height: 53px;
+    background: #c3a064;
+    color: #5e2a30;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 3px 8px #0003;
+    z-index: 6;
+    transition: opacity .4s;
+}
+
+.letter-card {
+    position: absolute;
+    bottom: 20px;
+    left: 5%;
+    width: 90%;
+    min-height: 195px;
+    background: var(--cream);
+    color: var(--green);
+    padding: 25px 18px;
+    border: 1px solid #d3bd8f;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(0);
+    transition: transform 1s ease, opacity .5s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.letter-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.letter-card p {
+    font-size: 17px;
+    font-style: italic;
+    margin-bottom: 17px;
+}
+
+.open-button {
+    display: inline-block;
+    padding: 11px 18px;
+    background: var(--green);
+    color: var(--cream);
+    text-decoration: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border: 1px solid var(--gold);
+    transition: .3s;
+}
+
+.open-button:hover {
+    background: #315744;
+    transform: translateY(-2px);
+}
+
+.instruction {
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c9c1ad;
+    margin-top: 20px;
+    transition: opacity .4s;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 13px;
+    color: #a9b3a1;
+    letter-spacing: 2px;
+}
+
+/* BACK TO HOME LINK */
+
+.home-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #d5c19b;
+    text-decoration: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #d5c19b;
+    padding-bottom: 5px;
+    transition: .3s;
+}
+
+.home-link:hover {
+    color: #fff1d5;
+    border-color: #fff1d5;
+}
+
+/* OPEN ENVELOPE */
+
+.envelope-scene.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-scene.open .seal {
+    opacity: 0;
+}
+
+.envelope-scene.open .letter-card {
+    opacity: 1;
+    transform: translateY(-125px);
+    z-index: 3;
+    transition-delay: .4s;
+}
+
+.envelope-scene.open .instruction {
+    opacity: 0;
+}
+
+@media (max-width: 400px) {
+    .envelope-scene {
+        height: 235px;
+    }
+
+    .envelope {
+        height: 180px;
+    }
+
+    .letter-card {
+        min-height: 180px;
+        padding: 20px 12px;
+    }
+
+    .envelope-scene.open .letter-card {
+        transform: translateY(-115px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <p class="subtitle">December 25, 2026</p>
+
+    <h1>A Little Something for You</h1>
+
+    <p class="intro">
+        one little envelope, holding something from my heart.
+    </p>
+
+    <div class="envelope-scene" id="envelopeScene">
+
+        <div class="letter-card">
+            <h2>Merry Christmas, My Love.</h2>
+            <p>There's something I'd like you to read.</p>
+
+            <a href="christmas-letter.html" class="open-button">
+                OPEN YOUR LETTER →
+            </a>
+        </div>
+
+        <div class="envelope" id="envelope">
+
+            <div class="envelope-back"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-front"></div>
+
+            <div class="seal">✦</div>
+
+        </div>
+
+    </div>
+
+    <p class="instruction" id="instruction">
+        CLICK THE ENVELOPE TO OPEN
+    </p>
+
+    <p class="footer">
+        MADE WITH LOVE, JUST FOR YOU
+    </p>
+
+    <a href="home.html" class="home-link">
+        ← BACK TO HOME
+    </a>
+
+</div>
+
+<script>
+const envelopeScene = document.getElementById("envelopeScene");
+const envelope = document.getElementById("envelope");
+
+envelope.addEventListener("click", function() {
+    envelopeScene.classList.toggle("open");
+
+    if (envelopeScene.classList.contains("open")) {
+        document.getElementById("instruction").textContent =
+        "YOUR LETTER IS WAITING INSIDE";
+    } else {
+        document.getElementById("instruction").textContent =
+        "CLICK THE ENVELOPE TO OPEN";
+    }
+});
+</script>
+
+</body>
+</html>

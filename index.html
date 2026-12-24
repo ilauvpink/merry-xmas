@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before You Enter...</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="welcome-body">
+
+<div class="welcome-container">
+
+    <p class="welcome-label">A PRIVATE LITTLE CORNER OF THE UNIVERSE</p>
+
+    <div class="welcome-card">
+
+        <!-- QUESTION 1 -->
+
+        <section class="question active" id="question1">
+
+            <p class="question-number">01 — A LITTLE CHECK</p>
+
+            <h1>Are you Genesis?</h1>
+
+            <p class="question-subtitle">
+                Just making sure...
+            </p>
+
+            <div class="answer-buttons">
+                <button onclick="nextQuestion(2)">Yes, I am.</button>
+                <button class="secondary-button" onclick="wrongAnswer()">
+                    No?
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- QUESTION 2 -->
+
+        <section class="question" id="question2">
+
+            <p class="question-number">02 — ONE MORE THING</p>
+
+            <h1>My Genesis?</h1>
+
+            <p class="question-subtitle">
+                You know, the one I'm making all of this for?
+            </p>
+
+            <div class="answer-buttons">
+                <button onclick="nextQuestion(3)">Yours and yours only.</button>
+                <button class="secondary-button" onclick="wrongAnswer()">
+                    I'm not sure...
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- QUESTION 3 -->
+
+        <section class="question" id="question3">
+
+            <p class="question-number">03 — ARE YOU CERTAIN?</p>
+
+            <h1>Really?</h1>
+
+            <p class="question-subtitle">
+                Because I put quite a lot of thought into this.
+            </p>
+
+            <div class="answer-buttons">
+                <button onclick="nextQuestion(4)">Really, really.</button>
+                <button class="secondary-button" onclick="goBack()">
+                    Wait, let me think.
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- QUESTION 4 -->
+
+        <section class="question" id="question4">
+
+            <p class="question-number">04 — PROVE IT</p>
+
+            <h1>What's my favorite flower?</h1>
+
+            <p class="question-subtitle">
+                Let's see if you actually know me.
+            </p>
+
+            <div class="flower-options">
+
+                <button onclick="checkFlower('rose')">Rose</button>
+
+                <button onclick="checkFlower('tulip')">Tulip</button>
+
+                <button onclick="checkFlower('sampaguita')">
+                    Sampaguita
+                </button>
+
+                <button onclick="checkFlower('Peony')">
+                    Peony
+                </button>
+
+            </div>
+
+            <p id="flowerFeedback" class="feedback"></p>
+
+        </section>
+
+
+        <!-- SUCCESS -->
+
+        <section class="question" id="question5">
+
+            <p class="question-number">ACCESS GRANTED</p>
+
+            <div class="success-icon">✧</div>
+
+            <h1>Oh, it's really you.</h1>
+
+            <p class="question-subtitle">
+                I was hoping it would be.
+            </p>
+
+            <p class="success-message">
+                Well then, welcome to this little universe
+                I've made for you. Take your time exploring.
+                Everything here has a little piece of you in it.
+            </p>
+
+            <a href="home.html" class="enter-button">
+                Enter your little universe →
+            </a>
+
+        </section>
+
+
+
+<!-- WRONG ANSWER -->
+
+<section class="question" id="wrong">
+
+    <p class="question-number">WELL, WELL...</p>
+
+    <div class="success-icon">✧</div>
+
+    <h1>You're not my Genesis.</h1>
+
+    <p class="question-subtitle">
+        I'm afraid this little universe wasn't made for you.
+    </p>
+
+    <p class="wrong-message">
+        Maybe you should try again. Or perhaps
+        this is where we say goodbye.
+    </p>
+
+    <div class="answer-buttons">
+
+        <button onclick="restart()">
+            Let me try again.
+        </button>
+
+        <button class="secondary-button" onclick="leaveSite()">
+            Leave the site.
+        </button>
+
+    </div>
+
+</section>
+
+
+<script src="welcome.js"></script>
+
+</body>
+</html>
